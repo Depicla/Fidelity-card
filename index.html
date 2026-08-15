@@ -10,14 +10,12 @@
     <meta name="theme-color" content="#007AFF">
 </head>
 <body>
-    <!-- Barra di navigazione in basso -->
     <nav class="bottom-nav">
         <button onclick="showSection('home')">🏠 Home</button>
         <button onclick="showSection('add')">➕ Aggiungi</button>
         <button onclick="showSection('settings')">⚙️ Opzioni</button>
     </nav>
 
-    <!-- Sezione Home (Ricerca e Lista) -->
     <section id="home" class="active">
         <div class="header">
             <input type="text" id="searchInput" placeholder="🔍 Cerca carta..." onkeyup="renderCards()">
@@ -25,22 +23,24 @@
         <div id="cardsList" class="card-grid"></div>
     </section>
 
-    <!-- Sezione Aggiungi/Modifica -->
     <section id="add">
         <h2 id="formTitle">Nuova Carta</h2>
         <form id="cardForm">
             <input type="hidden" id="cardId">
-            <input type="text" id="cardName" placeholder="Nome della carta (es. Conad, Esselunga)" required>
-            <!-- RIMOSSO capture="environment" per far scegliere il rullino fotografico -->
+            <input type="text" id="cardName" placeholder="Nome (es. Conad, Esselunga)" required>
+            
+            <label class="input-label">🖼️ Logo Negozio (Opzionale):</label>
+            <input type="file" id="cardLogo" accept="image/*">
+            
+            <label class="input-label">📷 Foto Codice a Barre / Carta:</label>
             <input type="file" id="cardImage" accept="image/*">
-            <div id="imagePreviewContainer"></div>
+            
             <textarea id="cardNotes" placeholder="Note (es. Intestata a Mario, scadenza punti...)"></textarea>
             <button type="submit" class="btn-primary">Salva Carta</button>
             <button type="button" id="deleteBtn" class="btn-danger hidden" onclick="deleteCard()">Elimina Carta</button>
         </form>
     </section>
 
-    <!-- Sezione Impostazioni -->
     <section id="settings">
         <h2>Impostazioni</h2>
         <div class="setting-item">
@@ -59,15 +59,22 @@
         </div>
     </section>
 
-    <!-- Modal per mostrare la carta a tutto schermo -->
     <div id="cardModal" class="modal hidden">
         <div class="modal-content">
             <span class="close" onclick="closeModal()">&times;</span>
             <h2 id="modalTitle"></h2>
-            <!-- Lo sfondo dell'immagine è forzato bianco per facilitare i lettori di codici a barre -->
+            
             <div class="modal-image-wrapper">
                 <img id="modalImage" src="" alt="Carta">
             </div>
+            
+            <!-- Barra di Zoom -->
+            <div class="zoom-container">
+                <span>🔍-</span>
+                <input type="range" id="zoomSlider" min="100" max="350" step="10" value="100" oninput="updateZoom()">
+                <span>+</span>
+            </div>
+
             <p id="modalNotes"></p>
             <button onclick="editCurrentCard()" class="btn-secondary">✏️ Modifica</button>
         </div>

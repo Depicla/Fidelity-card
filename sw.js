@@ -1,5 +1,5 @@
-// Ho cambiato in v2 per forzare l'aggiornamento sui telefoni
-const CACHE_NAME = 'carte-app-v2';
+// AGGIORNATO A v3
+const CACHE_NAME = 'carte-app-v3';
 const urlsToCache = [
   './',
   './index.html',

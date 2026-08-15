@@ -12,29 +12,23 @@
 }
 
 * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
-/* Aumentato il font-size base e il padding inferiore per far scorrere la pagina oltre la barra più alta */
 body { margin: 0; padding: 0; background: var(--bg-color); color: var(--text-color); padding-bottom: 110px; font-size: 17px; }
 
 section { display: none; padding: 20px; }
 section.active { display: block; }
 h2 { font-size: 26px; margin-top: 10px; }
 
-/* BARRA INFERIORE: Aggiunto safe-area-inset per l'iPhone e testi più grandi */
 .bottom-nav { 
-    position: fixed; 
-    bottom: 0; 
-    width: 100%; 
-    background: var(--card-bg); 
-    display: flex; 
-    justify-content: space-around; 
-    padding-top: 15px;
-    padding-bottom: calc(15px + env(safe-area-inset-bottom, 15px)); /* Alza la barra oltre la linea home */
-    border-top: 1px solid #ccc; 
-    z-index: 100; 
+    position: fixed; bottom: 0; width: 100%; background: var(--card-bg); display: flex; 
+    justify-content: space-around; padding-top: 15px;
+    padding-bottom: calc(15px + env(safe-area-inset-bottom, 15px)); 
+    border-top: 1px solid #ccc; z-index: 100; 
 }
 .bottom-nav button { background: none; border: none; font-size: 18px; font-weight: 500; color: var(--text-color); padding: 10px; }
 
-/* Form e Input: Testi più grandi (18px) per leggibilità su smartphone */
+/* Labels per far capire cosa caricare */
+.input-label { display: block; font-weight: bold; margin-bottom: 5px; font-size: 16px; }
+
 input[type="text"], textarea, input[type="file"] { width: 100%; padding: 14px; margin-bottom: 15px; border-radius: 8px; border: 1px solid #ccc; background: var(--card-bg); color: var(--text-color); font-size: 18px; }
 textarea { height: 110px; }
 
@@ -44,22 +38,27 @@ textarea { height: 110px; }
 .btn-danger { background: var(--danger); color: white; }
 .hidden { display: none !important; }
 
-/* Griglia Carte */
 .card-grid { display: grid; grid-template-columns: 1fr; gap: 15px; margin-top: 20px; }
 .card-item { background: var(--card-bg); padding: 18px; border-radius: 12px; display: flex; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
 .card-item img { width: 60px; height: 60px; object-fit: cover; border-radius: 6px; margin-right: 15px; background: white;}
 .card-item h3 { margin: 0; font-size: 22px; flex-grow: 1; }
 
-/* Sezione Impostazioni: Aumentata la distanza tra gli elementi */
 .setting-item { margin-bottom: 40px; font-size: 20px; }
 .setting-item label { display: flex; justify-content: space-between; align-items: center; width: 100%; }
 .setting-item input[type="checkbox"] { transform: scale(1.4); margin-right: 10px; }
 
-/* Modal Lettura Carta */
-.modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 200; display: flex; align-items: center; justify-content: center; flex-direction: column; }
-.modal-content { width: 90%; max-width: 400px; background: var(--card-bg); padding: 25px; border-radius: 12px; position: relative; text-align: center; }
+.modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 200; display: flex; align-items: center; justify-content: center; flex-direction: column; }
+.modal-content { width: 95%; max-width: 500px; background: var(--card-bg); padding: 25px; border-radius: 12px; position: relative; text-align: center; max-height: 90vh; overflow-y: auto;}
 .close { position: absolute; top: 10px; right: 15px; font-size: 32px; font-weight: bold; color: var(--text-color); }
-.modal-image-wrapper { background: #fff; padding: 10px; border-radius: 8px; margin: 20px 0; }
-#modalImage { width: 100%; height: auto; display: block; max-height: 40vh; object-fit: contain; }
+
+/* Contenitore immagine con scroll quando ingrandita */
+.modal-image-wrapper { background: #fff; padding: 10px; border-radius: 8px; margin: 20px 0; overflow: auto; max-height: 40vh; }
+#modalImage { width: 100%; display: block; margin: 0 auto; transition: width 0.1s ease-out; }
+
+/* Stile per lo Zoom Slider */
+.zoom-container { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; background: var(--bg-color); padding: 10px 15px; border-radius: 10px; }
+.zoom-container span { font-size: 20px; font-weight: bold; }
+#zoomSlider { flex-grow: 1; margin: 0 15px; width: auto; padding: 0; height: 5px; }
+
 #modalNotes { font-size: 18px; line-height: 1.4; margin-bottom: 20px; }
 .small-text { font-size: 15px; color: #8E8E93; margin-top: 5px; }
