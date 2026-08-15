@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Le Mie Carte</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+    <link rel="apple-touch-icon" href="card_icon.png">
+    <meta name="theme-color" content="#007AFF">
+</head>
+<body>
+    <!-- Barra di navigazione in basso -->
+    <nav class="bottom-nav">
+        <button onclick="showSection('home')">🏠 Home</button>
+        <button onclick="showSection('add')">➕ Aggiungi</button>
+        <button onclick="showSection('settings')">⚙️ Opzioni</button>
+    </nav>
+
+    <!-- Sezione Home (Ricerca e Lista) -->
+    <section id="home" class="active">
+        <div class="header">
+            <input type="text" id="searchInput" placeholder="🔍 Cerca carta..." onkeyup="renderCards()">
+        </div>
+        <div id="cardsList" class="card-grid"></div>
+    </section>
+
+    <!-- Sezione Aggiungi/Modifica -->
+    <section id="add">
+        <h2 id="formTitle">Nuova Carta</h2>
+        <form id="cardForm">
+            <input type="hidden" id="cardId">
+            <input type="text" id="cardName" placeholder="Nome della carta (es. Conad, Esselunga)" required>
+            <input type="file" id="cardImage" accept="image/*" capture="environment">
+            <div id="imagePreviewContainer"></div>
+            <textarea id="cardNotes" placeholder="Note (es. Intestata a Mario, scadenza punti...)"></textarea>
+            <button type="submit" class="btn-primary">Salva Carta</button>
+            <button type="button" id="deleteBtn" class="btn-danger hidden" onclick="deleteCard()">Elimina Carta</button>
+        </form>
+    </section>
+
+    <!-- Sezione Impostazioni -->
+    <section id="settings">
+        <h2>Impostazioni</h2>
+        <div class="setting-item">
+            <label>Tema Scuro</label>
+            <input type="checkbox" id="darkModeToggle" onchange="toggleDarkMode()">
+        </div>
+        <div class="setting-item">
+            <button onclick="exportBackup()" class="btn-primary">💾 Fai il Backup</button>
+            <p class="small-text">Ultimo backup: <span id="lastBackupDate">Mai</span></p>
+        </div>
+        <div class="setting-item">
+            <label class="btn-secondary">
+                📂 Ripristina da Backup
+                <input type="file" id="importBackup" accept=".json" class="hidden" onchange="importBackup(event)">
+            </label>
+        </div>
+    </section>
+
+    <!-- Modal per mostrare la carta a tutto schermo -->
+    <div id="cardModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <!-- Lo sfondo dell'immagine è forzato bianco per facilitare i lettori di codici a barre -->
+            <div class="modal-image-wrapper">
+                <img id="modalImage" src="" alt="Carta">
+            </div>
+            <p id="modalNotes"></p>
+            <button onclick="editCurrentCard()" class="btn-secondary">✏️ Modifica</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Registrazione del Service Worker per il funzionamento Offline
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js')
+            .then(() => console.log('Service Worker registrato con successo.'))
+            .catch(err => console.error('Errore Service Worker:', err));
+        }
+    </script>
+</body>
+</html>
