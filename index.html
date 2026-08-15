@@ -31,7 +31,8 @@
         <form id="cardForm">
             <input type="hidden" id="cardId">
             <input type="text" id="cardName" placeholder="Nome della carta (es. Conad, Esselunga)" required>
-            <input type="file" id="cardImage" accept="image/*" capture="environment">
+            <!-- RIMOSSO capture="environment" per far scegliere il rullino fotografico -->
+            <input type="file" id="cardImage" accept="image/*">
             <div id="imagePreviewContainer"></div>
             <textarea id="cardNotes" placeholder="Note (es. Intestata a Mario, scadenza punti...)"></textarea>
             <button type="submit" class="btn-primary">Salva Carta</button>
@@ -74,7 +75,6 @@
 
     <script src="app.js"></script>
     <script>
-        // Registrazione del Service Worker per il funzionamento Offline
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register('sw.js')
             .then(() => console.log('Service Worker registrato con successo.'))

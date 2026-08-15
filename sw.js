@@ -1,4 +1,5 @@
-const CACHE_NAME = 'carte-app-v1';
+// Ho cambiato in v2 per forzare l'aggiornamento sui telefoni
+const CACHE_NAME = 'carte-app-v2';
 const urlsToCache = [
   './',
   './index.html',
@@ -19,7 +20,6 @@ self.addEventListener('fetch', event => {
   event.respondWith(
     caches.match(event.request)
       .then(response => {
-        // Ritorna la cache se c'è, altrimenti fa la chiamata di rete
         return response || fetch(event.request);
       })
   );

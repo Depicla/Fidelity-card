@@ -12,18 +12,33 @@
 }
 
 * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
-body { margin: 0; padding: 0; background: var(--bg-color); color: var(--text-color); padding-bottom: 70px; }
+/* Aumentato il font-size base e il padding inferiore per far scorrere la pagina oltre la barra più alta */
+body { margin: 0; padding: 0; background: var(--bg-color); color: var(--text-color); padding-bottom: 110px; font-size: 17px; }
 
 section { display: none; padding: 20px; }
 section.active { display: block; }
+h2 { font-size: 26px; margin-top: 10px; }
 
-.bottom-nav { position: fixed; bottom: 0; width: 100%; background: var(--card-bg); display: flex; justify-content: space-around; padding: 15px 0; border-top: 1px solid #ccc; z-index: 100; }
-.bottom-nav button { background: none; border: none; font-size: 16px; color: var(--text-color); }
+/* BARRA INFERIORE: Aggiunto safe-area-inset per l'iPhone e testi più grandi */
+.bottom-nav { 
+    position: fixed; 
+    bottom: 0; 
+    width: 100%; 
+    background: var(--card-bg); 
+    display: flex; 
+    justify-content: space-around; 
+    padding-top: 15px;
+    padding-bottom: calc(15px + env(safe-area-inset-bottom, 15px)); /* Alza la barra oltre la linea home */
+    border-top: 1px solid #ccc; 
+    z-index: 100; 
+}
+.bottom-nav button { background: none; border: none; font-size: 18px; font-weight: 500; color: var(--text-color); padding: 10px; }
 
-input[type="text"], textarea, input[type="file"] { width: 100%; padding: 12px; margin-bottom: 15px; border-radius: 8px; border: 1px solid #ccc; background: var(--card-bg); color: var(--text-color); }
-textarea { height: 100px; }
+/* Form e Input: Testi più grandi (18px) per leggibilità su smartphone */
+input[type="text"], textarea, input[type="file"] { width: 100%; padding: 14px; margin-bottom: 15px; border-radius: 8px; border: 1px solid #ccc; background: var(--card-bg); color: var(--text-color); font-size: 18px; }
+textarea { height: 110px; }
 
-.btn-primary, .btn-secondary, .btn-danger { width: 100%; padding: 15px; border-radius: 8px; border: none; font-size: 16px; font-weight: bold; margin-bottom: 10px; text-align: center; display: inline-block; }
+.btn-primary, .btn-secondary, .btn-danger { width: 100%; padding: 16px; border-radius: 8px; border: none; font-size: 18px; font-weight: bold; margin-bottom: 10px; text-align: center; display: inline-block; }
 .btn-primary { background: var(--primary); color: white; }
 .btn-secondary { background: #8E8E93; color: white; cursor: pointer; }
 .btn-danger { background: var(--danger); color: white; }
@@ -31,14 +46,20 @@ textarea { height: 100px; }
 
 /* Griglia Carte */
 .card-grid { display: grid; grid-template-columns: 1fr; gap: 15px; margin-top: 20px; }
-.card-item { background: var(--card-bg); padding: 15px; border-radius: 12px; display: flex; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-.card-item img { width: 50px; height: 50px; object-fit: cover; border-radius: 6px; margin-right: 15px; background: white;}
-.card-item h3 { margin: 0; font-size: 18px; flex-grow: 1; }
+.card-item { background: var(--card-bg); padding: 18px; border-radius: 12px; display: flex; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+.card-item img { width: 60px; height: 60px; object-fit: cover; border-radius: 6px; margin-right: 15px; background: white;}
+.card-item h3 { margin: 0; font-size: 22px; flex-grow: 1; }
+
+/* Sezione Impostazioni: Aumentata la distanza tra gli elementi */
+.setting-item { margin-bottom: 40px; font-size: 20px; }
+.setting-item label { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+.setting-item input[type="checkbox"] { transform: scale(1.4); margin-right: 10px; }
 
 /* Modal Lettura Carta */
 .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 200; display: flex; align-items: center; justify-content: center; flex-direction: column; }
-.modal-content { width: 90%; max-width: 400px; background: var(--card-bg); padding: 20px; border-radius: 12px; position: relative; text-align: center; }
-.close { position: absolute; top: 10px; right: 15px; font-size: 28px; font-weight: bold; color: var(--text-color); }
+.modal-content { width: 90%; max-width: 400px; background: var(--card-bg); padding: 25px; border-radius: 12px; position: relative; text-align: center; }
+.close { position: absolute; top: 10px; right: 15px; font-size: 32px; font-weight: bold; color: var(--text-color); }
 .modal-image-wrapper { background: #fff; padding: 10px; border-radius: 8px; margin: 20px 0; }
 #modalImage { width: 100%; height: auto; display: block; max-height: 40vh; object-fit: contain; }
-.small-text { font-size: 12px; color: #8E8E93; }
+#modalNotes { font-size: 18px; line-height: 1.4; margin-bottom: 20px; }
+.small-text { font-size: 15px; color: #8E8E93; margin-top: 5px; }
